@@ -7,7 +7,7 @@ import ckan.plugins.toolkit as tk
 
 log = logging.getLogger(__name__)
 blueprint = Blueprint('colab_cs', __name__, url_prefix='/colab/admin/citizen-science')
-TABS = ('managers', 'joins', 'projects', 'manager_joins', 'claims')
+TABS = ('managers', 'joins', 'projects', 'manager_joins', 'claims', 'c4w_accounts')
 NO_ACCESS = {'managers': False, 'joins': False, 'projects': False,
              'manager_joins': False}
 PAGE_SIZE = 20
@@ -53,8 +53,19 @@ def can_review_cs():
     return is_reviewer(context())
 
 
+def can_review_accounts():
+    if not getattr(tk.g, 'user', None):
+        return False
+    try:
+        tk.get_action('c4w_account_queue')
+        tk.check_access('c4w_account_queue', context(), {})
+    except (KeyError, tk.NotAuthorized):
+        return False
+    return True
+
+
 def can_review():
-    return can_review_cs() or can_review_claims()
+    return can_review_cs() or can_review_claims() or can_review_accounts()
 
 
 def capabilities():
@@ -67,6 +78,7 @@ def capabilities():
                    'projects': auth._is_sysadmin(ctx) or auth._is_any_initiative_admin(ctx),
                    'joins': auth.is_reviewer(ctx)}
     allowed['claims'] = can_review_claims()
+    allowed['c4w_accounts'] = can_review_accounts()
     return allowed
 
 
@@ -122,10 +134,12 @@ def show():
     if guard is not None:
         return guard
     allowed = capabilities()
-    default = 'joins' if allowed.get('joins') or not allowed.get('claims') else 'claims'
+    default = next((key for key in ('joins', 'claims', 'c4w_accounts') if allowed.get(key)), 'joins')
     tab = request.args.get('tab', default)
     if tab not in TABS or not allowed.get(tab):
         tk.abort(403, tk._('You are not authorized to view this page'))
+    if tab == 'c4w_accounts':
+        return tk.redirect_to('c4w.admin_accounts')
     offset = _offset()
     if not any(allowed.get(key) for key in NO_ACCESS):
         return _show_claims_only(allowed, offset)
