@@ -690,6 +690,12 @@
             <a href="{{ h.url_for('colab.organization_admin') }}" class="nav-tab active">
                 🏢 Organization Requests
             </a>
+            {% set queues = h.colab_cs_review_queues() %}
+            {% if queues %}
+            <a href="{{ (queues|selectattr('count')|first|default(queues[0])).url }}" class="nav-tab">
+                {{ _('Citizen Science requests') }} ({{ queues|sum(attribute='count') }})
+            </a>
+            {% endif %}
         </div>
     </div>
 

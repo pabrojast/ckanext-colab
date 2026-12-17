@@ -1,0 +1,32 @@
+<div class="cs-review-cards">
+  {% for row in manager_joins %}
+  <article class="cs-review-account">
+    <div class="cs-review-account-head">
+      <div>
+        <h3>{{ row.fullname or row.username }}</h3>
+        <p>{{ row.project_name }}</p>
+        {% if row.created %}<time>{{ h.render_datetime(row.created, with_hours=True) }}</time>{% endif %}
+      </div>
+      <span class="cs-status-badge">{{ _('Pending review') }}</span>
+    </div>
+    {% if row.note %}<p class="cs-join-note">{{ row.note }}</p>{% endif %}
+    {% set waiting = row.review_state == 'waiting_for_account_approval' %}
+    {% if waiting %}
+    <p role="status"><a href="{{ h.url_for('colab.show_admin', tab='managers', q=row.username) }}">{{ _('Approve the Project Manager account first.') }}</a></p>
+    {% endif %}
+    <div class="cs-review-account-actions">
+      <details class="colab-reject">
+        <summary>{{ _('Reject') }}</summary>
+        <form method="post" action="{{ h.url_for('colab_cs.manager_join_decision', request_id=row.id, decision='reject') }}">
+          {{ h.csrf_input() }}
+          <label>{{ _('Reason') }}<textarea name="reason" maxlength="1000"></textarea></label>
+          <button class="cs-btn cs-btn-danger">{{ _('Reject') }}</button>
+        </form>
+      </details>
+      <form method="post" action="{{ h.url_for('colab_cs.manager_join_decision', request_id=row.id, decision='approve') }}">
+        {{ h.csrf_input() }}<button class="cs-btn cs-btn-primary" {% if waiting %}disabled{% endif %}>{{ _('Approve') }}</button>
+      </form>
+    </div>
+  </article>
+  {% else %}<p class="cs-empty">{{ _('No join requests are awaiting review.') }}</p>{% endfor %}
+</div>

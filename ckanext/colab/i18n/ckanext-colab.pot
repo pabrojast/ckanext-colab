@@ -285,3 +285,563 @@ msgstr ""
 msgid "If you have any questions, feel free to reach out."
 msgstr ""
 
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:13
+msgid "Colab"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:13
+msgid "Citizen Science"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/inbox.html:3
+msgid "Citizen Science requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/nav.html:2
+msgid "Requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:17
+msgid "Pending requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/inbox.html:6
+msgid "Pagination"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/inbox.html:7
+msgid "Previous"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/inbox.html:9
+msgid "Next"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:4
+#: ckanext/colab/cs_reviews.py:70
+msgid "Join requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Email not verified"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Pending review"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:11
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:12
+msgid "View registration details"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:19
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:23
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:24
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:29
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:51
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:59
+msgid "Reject"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+msgid "Reject this join request?"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:22
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:27
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:56
+msgid "Reason"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+msgid "Approve this join request?"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+msgid "Email verification is required before approval."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:27
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:121
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:49
+msgid "Approve"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:22
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:31
+msgid "No join requests are awaiting review."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:33
+msgid "Recently decided"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:38
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:47
+msgid "User"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:39
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:54
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:11
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:19
+msgid "Project"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:40
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:55
+msgid "Decision"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:41
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:62
+msgid "Decided by"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:57
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Approved"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:59
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Rejected"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:70
+msgid "via the CS Toolbox app"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:71
+msgid "on the portal"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:15
+msgid "Approve the Project Manager account first."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:2
+msgid "Search applicants"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:2
+msgid "Name, username or email"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+msgid "Status"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+msgid "All requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:4
+msgid "Search"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:9
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:8
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:74
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:76
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:80
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:82
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:86
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:108
+msgid "Not provided"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:25
+msgid "Save this Project Manager access decision?"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Use an existing organization instead"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid ""
+"Only choose this if the requested organization already exists. Confirm the "
+"membership role before approval."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Create the requested organization"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Role in existing organization"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Member"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Admin"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:18
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:19
+msgid "Reviewer note (optional)"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:32
+msgid "Approve Project Manager access"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:36
+msgid "No requests match these filters."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/nav.html:16
+msgid "Collaborators"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/nav.html:17
+msgid "Organizations"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:4
+msgid "Review project"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:12
+msgid "Project title"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:12
+msgid "Project URL"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:13
+msgid "Short description"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:13
+msgid "Cover image"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:14
+msgid "Cover focal point X"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:15
+msgid "Cover focal point Y"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:16
+msgid "Project logo"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:16
+msgid "Header image"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:17
+msgid "Header focal point X"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:18
+msgid "Header focal point Y"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:19
+msgid "Keywords"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:19
+msgid "UNESCO initiative"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:20
+msgid "Water types"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:20
+msgid "Water data types"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:21
+msgid "Geographic extent"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:21
+msgid "Countries"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:22
+msgid "Locality"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:22
+msgid "Biosphere reserve"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:23
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:104
+msgid "Project region"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:23
+msgid "Latitude"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:24
+msgid "Longitude"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:24
+msgid "Radius in kilometres"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:25
+msgid "Data access"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:26
+msgid "Data access justification"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:27
+msgid "Participation mode"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:28
+msgid "Allowed participants"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:28
+msgid "Languages"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:29
+msgid "Stakeholders"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:29
+msgid "Activity status"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:30
+msgid "Start date"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:30
+msgid "End date"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:31
+msgid "How to take part"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:31
+msgid "Target group"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:32
+msgid "Lead partner type"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:33
+msgid "Lead organisation"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:34
+msgid "Owning organization"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:35
+msgid "Other organisations"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:35
+msgid "Editors"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:36
+msgid "Contact person"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:36
+msgid "Contact email"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:37
+msgid "Funding body"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:37
+msgid "Funding programme"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:38
+msgid "Project document"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:39
+msgid "International frameworks"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:48
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:4
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:5
+msgid "Project requests"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:50
+msgid "Project request"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:55
+msgid "Full submission"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:56
+msgid ""
+"Every answer submitted through the six project steps is shown below. You can"
+" edit the request before deciding."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:86
+msgid "Provided — see the map below"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:98
+msgid "Submitted by"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:99
+msgid "Submitted at"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:106
+msgid "Map of the project region"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:106
+msgid "Loading map…"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:106
+msgid "The interactive map could not be loaded."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:107
+msgid "GeoJSON"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:113
+msgid "Edit history"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:116
+msgid "No edits have been recorded since submission."
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:120
+msgid "Edit request"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:121
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:47
+msgid "Approve this project?"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:54
+msgid "Reject this project?"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:58
+msgid "Reason (optional)"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:12
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:41
+msgid "Initiative"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:13
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:42
+msgid "Actions"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:33
+msgid "Review the submission"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:41
+msgid "Not part of an initiative"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:44
+msgid "Review"
+msgstr ""
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:69
+msgid "No project requests are awaiting review."
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:69
+msgid "Project Manager access"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:71
+msgid "Project proposals"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:72
+msgid "Join as Project Manager"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:92 ckanext/colab/cs_reviews.py:109
+#: ckanext/colab/cs_reviews.py:146 ckanext/colab/cs_reviews.py:167
+msgid "You are not authorized to view this page"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:99
+msgid "Invalid pagination"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:122
+msgid "Invalid filter"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:148
+msgid "Not found"
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:169
+msgid "This request is no longer available."
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:173
+msgid "Review decision saved."
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:185
+msgid "That item could not be updated."
+msgstr ""
+
+#: ckanext/colab/cs_reviews.py:211
+msgid "Write the reason for the person (at least 10 characters)."
+msgstr ""

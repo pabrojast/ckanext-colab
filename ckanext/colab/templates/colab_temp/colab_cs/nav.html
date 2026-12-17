@@ -1,0 +1,20 @@
+{% set queues = queues if queues is defined else h.colab_cs_review_queues() %}
+<nav class="colab-review-nav" aria-label="{{ _('Requests') }}">
+  {% if queues %}
+  <div class="colab-review-tabs">
+    {% for queue in queues %}
+    <a href="{{ queue.url }}" {% if tab == queue.tab %}aria-current="page"{% endif %}>
+      <i class="fa {{ queue.icon }}" aria-hidden="true"></i>
+      <span>{{ queue.label }}</span>
+      <b class="{{ 'has-items' if queue.count else '' }}">{{ queue.count }}</b>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if c.userobj.sysadmin %}
+  <div class="colab-review-links">
+    <a href="{{ h.url_for('colab.show_admin') }}">{{ _('Collaborators') }}</a>
+    <a href="{{ h.url_for('colab.organization_admin') }}">{{ _('Organizations') }}</a>
+  </div>
+  {% endif %}
+</nav>

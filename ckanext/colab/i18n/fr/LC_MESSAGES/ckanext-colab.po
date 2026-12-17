@@ -356,4 +356,299 @@ msgid "For new organizations, only Admin role is available by default. For exist
 msgstr ""
 "Pour les nouvelles organisations, le rôle Admin est disponible par défaut. Pour les organisations existantes, choisissez Editeur si vous souhaitez télécharger des ensembles de données, ou Membre si vous n'avez besoin que de consulter les ensembles de données privés."
 
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:13
+msgid "Citizen Science"
+msgstr "Science citoyenne"
 
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/inbox.html:3
+msgid "Citizen Science requests"
+msgstr "Demandes de science citoyenne"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/nav.html:2
+msgid "Requests"
+msgstr "Demandes"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/base.html:17
+msgid "Pending requests"
+msgstr "Demandes en attente"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:4
+#: ckanext/colab/cs_reviews.py:70
+msgid "Join requests"
+msgstr "Demandes de participation"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Email not verified"
+msgstr "Courriel non vérifié"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:10
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Pending review"
+msgstr "En attente de vérification"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:11
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:12
+msgid "View registration details"
+msgstr "Voir les informations d’inscription"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:19
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:23
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:24
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:29
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:51
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:59
+msgid "Reject"
+msgstr "Rejeter"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+msgid "Reject this join request?"
+msgstr "Rejeter cette demande de participation ?"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:15
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:22
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:27
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:56
+msgid "Reason"
+msgstr "Motif"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+msgid "Approve this join request?"
+msgstr "Approuver cette demande de participation ?"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+msgid "Email verification is required before approval."
+msgstr "Le courriel doit être vérifié avant validation."
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:16
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:27
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:121
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:49
+msgid "Approve"
+msgstr "Approuver"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:22
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:31
+msgid "No join requests are awaiting review."
+msgstr "Aucune demande de participation en attente."
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:33
+msgid "Recently decided"
+msgstr "Décisions récentes"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:38
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:47
+msgid "User"
+msgstr "Utilisateur"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:39
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:54
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:11
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:19
+msgid "Project"
+msgstr "Projet"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:40
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:55
+msgid "Decision"
+msgstr "Décision"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:41
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:62
+msgid "Decided by"
+msgstr "Décision de"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:57
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Approved"
+msgstr "Approuvée"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:59
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:11
+msgid "Rejected"
+msgstr "Rejetée"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:70
+msgid "via the CS Toolbox app"
+msgstr "via CS Toolbox"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/joins.html:71
+msgid "on the portal"
+msgstr "sur le portail"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/manager_joins.html:15
+msgid "Approve the Project Manager account first."
+msgstr "Approuvez d’abord le compte du responsable de projet."
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:2
+msgid "Search applicants"
+msgstr "Rechercher des candidats"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:2
+msgid "Name, username or email"
+msgstr "Nom, identifiant ou courriel"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+msgid "Status"
+msgstr "Statut"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:3
+msgid "All requests"
+msgstr "Toutes les demandes"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:9
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:8
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:74
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:76
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:80
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:82
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:86
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:108
+msgid "Not provided"
+msgstr "Non renseigné"
+
+#. Common Citizen Scientist onboarding
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:14
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:25
+msgid "Save this Project Manager access decision?"
+msgstr "Enregistrer cette décision concernant l’accès Project Manager ?"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Use an existing organization instead"
+msgstr "Utiliser une organisation existante"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid ""
+"Only choose this if the requested organization already exists. Confirm the "
+"membership role before approval."
+msgstr ""
+"Choisissez cette option uniquement si l’organisation existe déjà. Confirmez "
+"le rôle avant validation."
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Create the requested organization"
+msgstr "Créer l’organisation demandée"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Role in existing organization"
+msgstr "Rôle dans l’organisation existante"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Member"
+msgstr "Membre"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:16
+msgid "Admin"
+msgstr "Admin"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:18
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:19
+msgid "Reviewer note (optional)"
+msgstr "Note du responsable (facultatif)"
+
+#. Common Citizen Scientist onboarding
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:32
+msgid "Approve Project Manager access"
+msgstr "Approuver l’accès Project Manager"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/managers.html:36
+msgid "No requests match these filters."
+msgstr "Aucune demande ne correspond à ces filtres."
+
+#: ckanext/colab/templates/colab_temp/colab_cs/nav.html:16
+msgid "Collaborators"
+msgstr "Collaborateurs"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:23
+msgid "Latitude"
+msgstr "Latitude"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:24
+msgid "Longitude"
+msgstr "Longitude"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:48
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:4
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:5
+msgid "Project requests"
+msgstr "Propositions de projets"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:121
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:47
+msgid "Approve this project?"
+msgstr "Approuver ce projet ?"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:54
+msgid "Reject this project?"
+msgstr "Refuser ce projet ?"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/project_review.html:122
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:58
+msgid "Reason (optional)"
+msgstr "Motif (facultatif)"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:12
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:41
+msgid "Initiative"
+msgstr "Initiative"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:13
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:42
+msgid "Actions"
+msgstr "Actions"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:33
+msgid "Review the submission"
+msgstr "Examiner la proposition"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:41
+msgid "Not part of an initiative"
+msgstr "Sans initiative associée"
+
+#: ckanext/colab/templates/colab_temp/colab_cs/projects.html:69
+msgid "No project requests are awaiting review."
+msgstr "Aucune proposition de projet en attente."
+
+#: ckanext/colab/cs_reviews.py:69
+msgid "Project Manager access"
+msgstr "Accès responsable de projet"
+
+#: ckanext/colab/cs_reviews.py:71
+msgid "Project proposals"
+msgstr "Propositions de projets"
+
+#: ckanext/colab/cs_reviews.py:72
+msgid "Join as Project Manager"
+msgstr "Rejoindre comme responsable"
+
+#: ckanext/colab/cs_reviews.py:122
+msgid "Invalid filter"
+msgstr "Filtre non valide"
+
+#: ckanext/colab/cs_reviews.py:169
+msgid "This request is no longer available."
+msgstr "Cette demande n’est plus disponible."
+
+#: ckanext/colab/cs_reviews.py:173
+msgid "Review decision saved."
+msgstr "Décision enregistrée."
+
+#: ckanext/colab/cs_reviews.py:185
+msgid "That item could not be updated."
+msgstr "Cet élément n'a pas pu être mis à jour."
+
+#: ckanext/colab/cs_reviews.py:211
+msgid "Write the reason for the person (at least 10 characters)."
+msgstr "Indiquez le motif à la personne (au moins 10 caractères)."

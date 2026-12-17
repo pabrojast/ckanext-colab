@@ -4,6 +4,8 @@ import ckan.model as model
 from ckan.lib.plugins import DefaultTranslation
 from flask import Blueprint
 from ckanext.colab.controller import MyLogic
+from ckanext.colab import cs_reviews
+from ckanext.colab.models.cool_plugin_table import CoolPluginTable
 import logging
 
 
@@ -116,17 +118,34 @@ class ColabPlugin(plugins.SingletonPlugin, DefaultTranslation):
             methods=['POST']
         )
 
-        return blueprint
+        return [blueprint, cs_reviews.blueprint]
     
 
     #ITemplateHelpers
 
     def get_helpers(self):
         return {
+            'colab_cs_review_queues': cs_reviews.review_queues,
+            'colab_cs_can_review': cs_reviews.can_review,
+            'colab_cs_capabilities': cs_reviews.capabilities,
+            'colab_non_cs_pending_count': self._non_cs_pending_count,
+            'colab_pending_count': self._colab_pending_count,
             'get_site_key': lambda: toolkit.config.get('ckan.recaptcha.publickey'),
             'colab_image_url': self._colab_image_url,
             'get_csrf_token': self._get_csrf_token
         }
+
+    def _non_cs_pending_count(self):
+        if not getattr(getattr(toolkit.g, 'userobj', None), 'sysadmin', False):
+            return 0
+        return model.Session.query(CoolPluginTable.id).filter(
+            CoolPluginTable.approved == 'Pending',
+            CoolPluginTable.rejected.is_(None)
+        ).count()
+
+    def _colab_pending_count(self):
+        """Keep the aggregate for themes that do not list CS separately."""
+        return self._non_cs_pending_count() + cs_reviews.pending_count()
 
     def _colab_image_url(self, image_path):
         """Generate full URL for colab organization images"""

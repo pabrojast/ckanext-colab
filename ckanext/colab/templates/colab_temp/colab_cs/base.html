@@ -1,0 +1,29 @@
+{% extends "page.html" %}
+{% block styles %}
+  {{ super() }}
+  {% asset 'csunesco/csunesco-css' %}
+  {% include 'colab_cs/styles.html' %}
+{% endblock %}
+{% block secondary %}{% endblock %}
+{% block primary %}
+  {% set queues = h.colab_cs_review_queues() %}
+  <div class="colab-review-content" role="main">
+    <header class="colab-review-header">
+      <div>
+        <span class="colab-kicker">{{ _('Colab') }} / {{ _('Citizen Science') }}</span>
+        <h1>{{ _('Citizen Science requests') if queues else _('Requests') }}</h1>
+      </div>
+      {% if queues %}
+      <div class="colab-review-count"><strong>{{ queues|sum(attribute='count') }}</strong> {{ _('Pending requests') }}</div>
+      {% endif %}
+    </header>
+    {% include 'colab_cs/nav.html' %}
+    <section class="colab-review-body">
+      {% for queue in queues if queue.tab == tab %}
+        <h2 class="colab-current">{{ queue.label }}</h2>
+      {% endfor %}
+      {% block cs_content %}{% endblock %}
+    </section>
+  </div>
+{% endblock %}
+{% block scripts %}{{ super() }}{% asset 'csunesco/csunesco-js' %}{% endblock %}
