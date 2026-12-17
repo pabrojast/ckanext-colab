@@ -2847,3 +2847,18 @@ msgstr "Filtre non valide"
 #: ckanext/colab/templates/colab_temp/colab_cs/claims.html
 msgid "That item could not be updated."
 msgstr "Cet élément n'a pas pu être mis à jour."
+
+msgid "Project Manager access"
+msgstr "Accès responsable de projet"
+
+msgid "Project proposals"
+msgstr "Propositions de projets"
+
+msgid "Join as Project Manager"
+msgstr "Rejoindre comme responsable"
+
+msgid "Citizen Science"
+msgstr "Science citoyenne"
+
+msgid "Approve the Project Manager account first."
+msgstr "Approuvez d’abord le compte du responsable de projet."

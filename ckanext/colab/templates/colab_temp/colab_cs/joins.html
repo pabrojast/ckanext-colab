@@ -6,11 +6,13 @@
         <div class="cs-review-cards">
           {% for j in join_requests %}
           <article class="cs-review-account">
-            <div class="cs-review-account-head"><div><h3>{{ j.user_name or j.user_login }}</h3><p>{% if j.user_email %}{{ j.user_email }} · {% endif %}{{ j.user_login }}</p><p><strong>{{ j.project_title }}</strong></p></div>{% if j.registration.email_verification_required and not j.email_verified %}<span class="cs-status-badge">{{ _('Email not verified') }}</span>{% endif %}</div>
+            <div class="cs-review-account-head"><div><h3>{{ j.user_name or j.user_login }}</h3><p>{% if j.user_email %}{{ j.user_email }} · {% endif %}{{ j.user_login }}</p><p><strong>{{ j.project_title }}</strong></p>
+            {% if j.created %}<time>{{ h.render_datetime(j.created, with_hours=True) }}</time>{% endif %}</div>{% if j.registration.email_verification_required and not j.email_verified %}<span class="cs-status-badge">{{ _('Email not verified') }}</span>{% else %}<span class="cs-status-badge">{{ _('Pending review') }}</span>{% endif %}</div>
             <details class="cs-dossier-details"><summary>{{ _('View registration details') }}</summary>{{ dossier(j.registration or {}) }}</details>
             {% if j.note %}<p class="cs-join-note">{{ j.note }}</p>{% endif %}
             <div class="cs-review-account-actions">
-              <form class="cs-join-reject" method="post" action="{{ h.url_for('colab_cs.join_decision', project_id=j.project_id, user_id=j.user_id, decision='reject') }}" data-confirm="{{ _('Reject this join request?') }}">{{ h.csrf_input() }}<label for="join-reason-{{ loop.index }}">{{ _('Reason') }}</label><textarea id="join-reason-{{ loop.index }}" name="reason" rows="2" minlength="10" maxlength="1000" required></textarea><button class="cs-btn cs-btn-secondary" type="submit">{{ _('Reject') }}</button></form>
+              <details class="colab-reject"><summary>{{ _('Reject') }}</summary>
+              <form class="cs-join-reject" method="post" action="{{ h.url_for('colab_cs.join_decision', project_id=j.project_id, user_id=j.user_id, decision='reject') }}" data-confirm="{{ _('Reject this join request?') }}">{{ h.csrf_input() }}<label for="join-reason-{{ loop.index }}">{{ _('Reason') }}</label><textarea id="join-reason-{{ loop.index }}" name="reason" rows="2" minlength="10" maxlength="1000" required></textarea><button class="cs-btn cs-btn-danger" type="submit">{{ _('Reject') }}</button></form></details>
               <form method="post" action="{{ h.url_for('colab_cs.join_decision', project_id=j.project_id, user_id=j.user_id, decision='approve') }}" data-confirm="{{ _('Approve this join request?') }}">{{ h.csrf_input() }}<button type="submit" class="cs-btn cs-btn-primary" {% if j.registration.email_verification_required and not j.email_verified %}disabled title="{{ _('Email verification is required before approval.') }}"{% endif %}>{{ _('Approve') }}</button></form>
             </div>
           </article>

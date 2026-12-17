@@ -2781,3 +2781,18 @@ msgstr "مرشح غير صالح"
 #: ckanext/colab/templates/colab_temp/colab_cs/claims.html
 msgid "That item could not be updated."
 msgstr "تعذّر تحديث هذا العنصر."
+
+msgid "Project Manager access"
+msgstr "صلاحيات مدير المشروع"
+
+msgid "Project proposals"
+msgstr "مقترحات المشاريع"
+
+msgid "Join as Project Manager"
+msgstr "الانضمام كمدير مشروع"
+
+msgid "Citizen Science"
+msgstr "العلوم التشاركية"
+
+msgid "Approve the Project Manager account first."
+msgstr "يجب الموافقة على حساب مدير المشروع أولاً."

@@ -250,6 +250,8 @@ class ColabPlugin(plugins.SingletonPlugin, DefaultTranslation):
     def get_helpers(self):
         from ckanext.colab import cs_reviews
         return {
+            'colab_cs_review_queues': cs_reviews.review_queues,
+            'colab_non_cs_pending_count': self._non_cs_pending_count,
             'colab_cs_can_review': cs_reviews.can_review,
             'colab_cs_capabilities': cs_reviews.capabilities,
             'get_site_key': lambda: toolkit.config.get('ckan.recaptcha.publickey'),
@@ -258,11 +260,17 @@ class ColabPlugin(plugins.SingletonPlugin, DefaultTranslation):
             'tb_pending_count': self._tb_pending_count,
         }
 
-    def _colab_pending_count(self):
-        """Return the number of pending user approval requests."""
+    def _non_cs_pending_count(self):
+        return self._colab_pending_count(include_cs=False)
+
+    def _colab_pending_count(self, include_cs=True):
+        """Keep the aggregate for older themes. The new bell lists CS separately."""
         try:
             from ckanext.colab import cs_reviews
-            count = cs_reviews.pending_count()
+            if include_cs:
+                count = cs_reviews.pending_count()
+            else:
+                count = cs_reviews.claims_pending_count() if cs_reviews.can_review_claims() else 0
             if not getattr(getattr(toolkit.g, 'userobj', None), 'sysadmin', False):
                 return count
             count += model.Session.query(CoolPluginTable).filter(

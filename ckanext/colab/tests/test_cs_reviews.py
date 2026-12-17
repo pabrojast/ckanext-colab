@@ -169,3 +169,26 @@ def test_claim_decisions_go_to_the_c4w_action_and_reject_needs_a_reason(inbox, m
          {'id': 'c1', 'decision': 'reject', 'reason': 'We could not verify your role.'}),
         ('c4w_project_claim_decide', 'project-reviewer',
          {'id': 'c2', 'decision': 'approve', 'reason': ''})]
+
+
+def test_bell_queue_is_scoped_and_reused_within_a_request(inbox, monkeypatch):
+    from ckanext.csunesco.logic import auth
+    from ckanext.csunesco.logic.action import admin
+    app, actor, _, _ = inbox
+    seen = []
+    monkeypatch.setattr(reviews, 'can_review_cs', lambda: True)
+    monkeypatch.setattr(auth, '_is_sysadmin', lambda ctx: False)
+    monkeypatch.setattr(auth, '_is_any_initiative_admin', lambda ctx: False)
+    monkeypatch.setattr(admin, '_get_pending_counts', lambda ctx: seen.append(ctx['user']) or
+                        {'join_requests': 2, 'project_requests': 7})
+    with app.test_request_context():
+        g.user, g.userobj = actor.name, actor
+        queue, = reviews.review_queues()
+        assert queue['count'] == 2 and queue['url'] == '/colab/admin?tab=joins'
+        assert reviews.review_queues() == [queue]
+        assert seen == [actor.name]
+    with app.test_request_context():
+        g.user, g.userobj = actor.name, actor
+        monkeypatch.setattr(auth, '_is_any_initiative_admin', lambda ctx: True)
+        assert [q['tab'] for q in reviews.review_queues()] == ['joins', 'projects']
+        assert len(seen) == 2

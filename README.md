@@ -89,3 +89,7 @@ After making changes to the database schema or updating the extension, perform t
     ckan -c production.ini db upgrade -p colab
     ```
 
+
+### Citizen Science reviews
+
+The account bell and Colab use the same per-request helper, `colab_cs_review_queues()`. The four review links are `/colab/admin?tab=managers`, `joins`, `projects` and `manager_joins`. Visibility follows the CS reviewer permissions. The theme uses `colab_non_cs_pending_count()` for other registrations, while older themes can still call `colab_pending_count()`. Only CSUNESCO submits new-request emails. Opening Colab does not send mail.

@@ -89,26 +89,42 @@ def claims_pending_count():
         return 0
 
 
-def pending_count():
-    total = claims_pending_count() if can_review_claims() else 0
-    if not can_review_cs():
-        return total
-    return total + _cs_pending_count()
-
-
-def _cs_pending_count():
-    from ckanext.csunesco.logic.action.admin import _get_pending_counts
-    counts = _get_pending_counts(context())
-    total = counts.get('join_requests', 0) + counts.get('project_requests', 0)
-    if capabilities()['managers']:
+def review_queues():
+    """Live, permission-scoped counts shared by the bell and Colab navigation."""
+    cached = getattr(tk.g, '_colab_review_queues', None)
+    if cached is not None:
+        return cached
+    queues = []
+    if can_review_cs():
+        from ckanext.csunesco.logic import auth
+        from ckanext.csunesco.logic.action.admin import _get_pending_counts
         from ckanext.csunesco import db
-        total += model.Session.query(db.CsCitizenScientist).filter(
-            db.CsCitizenScientist.profile_type == 'manager',
-            db.CsCitizenScientist.email_verified.is_(True),
-            db.CsCitizenScientist.manager_decision.is_(None)).count()
-    if capabilities()["manager_joins"]:
-        total += model.Session.query(db.CsJoinRequest).filter_by(requested_role="project_manager", status="pending").count()
-    return total
+        ctx = context()
+        counts = _get_pending_counts(ctx)
+        admin = auth._is_sysadmin(ctx)
+
+        def add(tab, label, icon, count):
+            queues.append(dict(id='colab_' + tab, tab=tab, label=label, icon=icon,
+                               count=count, url=inbox_url(tab)))
+
+        if admin:
+            managers = model.Session.query(db.CsCitizenScientist).filter_by(
+                profile_type='manager', email_verified=True, manager_decision=None).count()
+            add('managers', tk._('Project Manager access'), 'fa-id-badge', managers)
+        add('joins', tk._('Join requests'), 'fa-user-plus', counts['join_requests'])
+        if admin or auth._is_any_initiative_admin(ctx):
+            add('projects', tk._('Project proposals'), 'fa-folder-open', counts['project_requests'])
+        if admin:
+            manager_joins = model.Session.query(db.CsJoinRequest).filter_by(
+                requested_role='project_manager', status='pending').count()
+            add('manager_joins', tk._('Join as Project Manager'), 'fa-briefcase', manager_joins)
+    tk.g._colab_review_queues = queues
+    return queues
+
+
+def pending_count():
+    claims = claims_pending_count() if can_review_claims() else 0
+    return claims + sum(queue['count'] for queue in review_queues())
 
 
 def inbox_url(tab='joins', **kwargs):

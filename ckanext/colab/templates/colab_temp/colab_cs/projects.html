@@ -18,6 +18,7 @@
                   <tr>
                     <td data-label="{{ _('Project') }}">
                       <strong>{{ p.title }}</strong>
+                      {% if p.created %}<br><time>{{ h.render_datetime(p.created, with_hours=True) }}</time>{% endif %}
                       {% if p.slug %}<br><span class="cs-muted">{{ p.slug }}</span>{% endif %}
                       {#
                         Everything the requester actually filled in. It used to
@@ -47,6 +48,7 @@
                         {{ h.csrf_input() }}
                         <button type="submit" class="cs-btn cs-btn-primary cs-btn-sm">{{ _("Approve") }}</button>
                       </form>
+                      <details class="colab-reject"><summary>{{ _('Reject') }}</summary>
                       <form method="post" class="cs-reject-form"
                             action="{{ h.url_for('colab_cs.project_decision', project_id=p.id, decision='reject') }}"
                             data-confirm="{{ _('Reject this project?') }}">
@@ -55,7 +57,7 @@
                         <input type="text" id="reason-p-{{ p.id }}" name="reason"
                                class="cs-reject-reason" placeholder="{{ _('Reason (optional)') }}">
                         <button type="submit" class="cs-btn cs-btn-danger cs-btn-sm">{{ _("Reject") }}</button>
-                      </form>
+                      </form></details>
                     </td>
                   </tr>
                 {% endfor %}
