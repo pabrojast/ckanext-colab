@@ -2862,3 +2862,42 @@ msgstr "Science citoyenne"
 
 msgid "Approve the Project Manager account first."
 msgstr "Approuvez d’abord le compte du responsable de projet."
+
+msgid "Citizens4Water accounts"
+msgstr "Comptes Citizens4Water"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "Initiative"
+msgstr "Initiative"
+
+msgid "Not part of an initiative"
+msgstr "Sans initiative associée"
+
+msgid "Reason (optional)"
+msgstr "Motif (facultatif)"
+
+msgid "Not provided"
+msgstr "Non renseigné"
+
+msgid "via the CS Toolbox app"
+msgstr "via CS Toolbox"
+
+msgid "on the portal"
+msgstr "sur le portail"
+
+msgid "Approve this project?"
+msgstr "Approuver ce projet ?"
+
+msgid "Reject this project?"
+msgstr "Refuser ce projet ?"
+
+msgid "Pending requests"
+msgstr "Demandes en attente"
+
+msgid "Requests"
+msgstr "Demandes"

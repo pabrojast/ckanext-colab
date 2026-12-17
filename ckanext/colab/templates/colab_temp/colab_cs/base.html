@@ -14,7 +14,7 @@
         <h1>{{ _('Citizen Science requests') if queues else _('Requests') }}</h1>
       </div>
       {% if queues %}
-      <div class="colab-review-count"><strong>{{ queues|sum(attribute='count') }}</strong> {{ _('Pending review') }}</div>
+      <div class="colab-review-count"><strong>{{ queues|sum(attribute='count') }}</strong> {{ _('Pending requests') }}</div>
       {% endif %}
     </header>
     {% include 'colab_cs/nav.html' %}

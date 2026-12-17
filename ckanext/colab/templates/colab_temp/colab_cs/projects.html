@@ -39,7 +39,7 @@
                       </details>
                     </td>
                     <td data-label="{{ _('Initiative') }}">{{ p.initiative_title or p.initiative_group or _("Not part of an initiative") }}</td>
-                    <td data-label="{{ _('Actions') }}" class="cs-admin-actions">
+                    <td data-label="{{ _('Actions') }}" class="colab-cell"><div class="cs-admin-actions">
                       <a class="cs-btn cs-btn-secondary cs-btn-sm"
                          href="{{ h.url_for('colab_cs.project_review', project_id=p.id) }}">{{ _("Review") }}</a>
                       <form method="post"
@@ -58,6 +58,7 @@
                                class="cs-reject-reason" placeholder="{{ _('Reason (optional)') }}">
                         <button type="submit" class="cs-btn cs-btn-danger cs-btn-sm">{{ _("Reject") }}</button>
                       </form></details>
+                      </div>
                     </td>
                   </tr>
                 {% endfor %}

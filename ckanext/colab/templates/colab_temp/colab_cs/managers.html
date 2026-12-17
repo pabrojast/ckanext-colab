@@ -8,29 +8,29 @@
     <article class="cs-review-account">
       <div class="cs-review-account-head"><div><h2>{{ person.fullname or person.username }}</h2><p>{% if person.email %}{{ person.email }} · {% endif %}{{ person.username }}</p><p>{{ person.organization_title or _('Not provided') }}</p>
         {% if person.responsibilities_accepted_at or person.created %}<time>{{ h.render_datetime(person.responsibilities_accepted_at or person.created, with_hours=True) }}</time>{% endif %}
-      </div><span class="cs-status-badge">{{ _(person.manager_decision or ('Pending review' if person.email_verified else 'Email not verified')) }}</span></div>
+      </div><span class="cs-status-badge">{{ _('Approved') if person.manager_decision == 'approved' else _('Rejected') if person.manager_decision == 'rejected' else _('Pending review') if person.email_verified else _('Email not verified') }}</span></div>
       <details class="cs-dossier-details"><summary>{{ _('View registration details') }}</summary>{{ dossier(person) }}</details>
       {% if person.manager_decision != 'approved' and person.email_verified %}
-      <form class="cs-review-decision" method="post" action="{{ h.url_for('colab_cs.manager_decision', username=person.username, decision='approve') }}" data-confirm="{{ _('Save this Project Manager access decision?') }}">
+      <form id="approve-{{ person.user_id }}" class="cs-review-decision" method="post" action="{{ h.url_for('colab_cs.manager_decision', username=person.username, decision='approve') }}" data-confirm="{{ _('Save this Project Manager access decision?') }}">
           {{ h.csrf_input() }}
           {% if person.org_name_requested %}<details class="cs-affiliation"><summary>{{ _('Use an existing organization instead') }}</summary><p class="cs-hint">{{ _('Only choose this if the requested organization already exists. Confirm the membership role before approval.') }}</p><label>{{ _('Organization') }}<select name="organization_id"><option value="">{{ _('Create the requested organization') }}</option>{% for org in organizations %}<option value="{{ org.name }}">{{ org.title }}</option>{% endfor %}</select></label><label>{{ _('Role in existing organization') }}<select name="organization_role"><option value="member">{{ _('Member') }}</option><option value="admin">{{ _('Admin') }}</option></select></label></details>{% endif %}
           <details>
             <summary>{{ _('Reviewer note (optional)') }}</summary>
             <textarea name="reason" aria-label="{{ _('Reviewer note (optional)') }}" rows="2" maxlength="1000"></textarea>
           </details>
-          <div class="cs-review-decision-buttons">
-            <button class="cs-btn cs-btn-primary" type="submit">{{ _('Approve Project Manager access') }}</button>
-          </div>
       </form>
-      <details class="colab-reject">
-        <summary>{{ _('Reject') }}</summary>
-        <form method="post" action="{{ h.url_for('colab_cs.manager_decision', username=person.username, decision='reject') }}" data-confirm="{{ _('Save this Project Manager access decision?') }}">
-          {{ h.csrf_input() }}
-          <label for="decline-{{ person.user_id }}">{{ _('Reason') }}</label>
-          <textarea id="decline-{{ person.user_id }}" name="reason" rows="2" maxlength="1000"></textarea>
-          <button type="submit" class="cs-btn cs-btn-danger">{{ _('Reject') }}</button>
-        </form>
-      </details>
+      <div class="cs-review-account-actions">
+        <details class="colab-reject">
+          <summary>{{ _('Reject') }}</summary>
+          <form method="post" action="{{ h.url_for('colab_cs.manager_decision', username=person.username, decision='reject') }}" data-confirm="{{ _('Save this Project Manager access decision?') }}">
+            {{ h.csrf_input() }}
+            <label for="decline-{{ person.user_id }}">{{ _('Reason') }}</label>
+            <textarea id="decline-{{ person.user_id }}" name="reason" rows="2" maxlength="1000"></textarea>
+            <button type="submit" class="cs-btn cs-btn-danger">{{ _('Reject') }}</button>
+          </form>
+        </details>
+        <button class="cs-btn cs-btn-primary" type="submit" form="approve-{{ person.user_id }}">{{ _('Approve Project Manager access') }}</button>
+      </div>
       {% endif %}
     </article>
   {% else %}<p class="cs-empty">{{ _('No requests match these filters.') }}</p>{% endfor %}

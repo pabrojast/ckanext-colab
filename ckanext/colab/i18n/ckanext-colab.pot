@@ -2489,3 +2489,42 @@ msgstr ""
 
 msgid "Approve the Project Manager account first."
 msgstr ""
+
+msgid "Citizens4Water accounts"
+msgstr ""
+
+msgid "Decision"
+msgstr ""
+
+msgid "Project"
+msgstr ""
+
+msgid "Initiative"
+msgstr ""
+
+msgid "Not part of an initiative"
+msgstr ""
+
+msgid "Reason (optional)"
+msgstr ""
+
+msgid "Not provided"
+msgstr ""
+
+msgid "via the CS Toolbox app"
+msgstr ""
+
+msgid "on the portal"
+msgstr ""
+
+msgid "Approve this project?"
+msgstr ""
+
+msgid "Reject this project?"
+msgstr ""
+
+msgid "Pending requests"
+msgstr ""
+
+msgid "Requests"
+msgstr ""

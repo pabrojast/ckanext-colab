@@ -2796,3 +2796,42 @@ msgstr "العلوم التشاركية"
 
 msgid "Approve the Project Manager account first."
 msgstr "يجب الموافقة على حساب مدير المشروع أولاً."
+
+msgid "Citizens4Water accounts"
+msgstr "حسابات Citizens4Water"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Project"
+msgstr "المشروع"
+
+msgid "Initiative"
+msgstr "المبادرة"
+
+msgid "Not part of an initiative"
+msgstr "لا ينتمي إلى مبادرة"
+
+msgid "Reason (optional)"
+msgstr "السبب (اختياري)"
+
+msgid "Not provided"
+msgstr "غير محدد"
+
+msgid "via the CS Toolbox app"
+msgstr "عبر تطبيق CS Toolbox"
+
+msgid "on the portal"
+msgstr "على البوابة"
+
+msgid "Approve this project?"
+msgstr "هل تريد الموافقة على هذا المشروع؟"
+
+msgid "Reject this project?"
+msgstr "هل تريد رفض هذا المشروع؟"
+
+msgid "Pending requests"
+msgstr "الطلبات المعلّقة"
+
+msgid "Requests"
+msgstr "الطلبات"
