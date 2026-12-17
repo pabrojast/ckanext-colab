@@ -183,3 +183,34 @@ def test_admin_navigation_only_links_registered_routes(inbox):
         assert '/colab/admin/organizations' in html
         assert url_for('colab_cs.project_review', project_id='test') == (
             '/colab/admin/citizen-science/projects/test')
+
+
+def test_separate_registration_count_does_not_double_count_cs(monkeypatch):
+    import os
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from ckanext.colab.plugin import ColabPlugin
+    from ckanext.colab.models.cool_plugin_table import CoolPluginTable, metadata
+
+    engine = create_engine(os.environ.get('COLAB_TEST_DB', 'sqlite://'))
+    if engine.dialect.name == 'sqlite':
+        metadata.create_all(engine)
+    session = sessionmaker(bind=engine)()
+    try:
+        monkeypatch.setattr(reviews.model, 'Session', session)
+        session.add_all([CoolPluginTable(approved='Pending'),
+                         CoolPluginTable(approved='Pending', rejected='rejected'),
+                         CoolPluginTable(approved='approved')])
+        monkeypatch.setattr(reviews, 'pending_count', lambda: 3)
+        with Flask(__name__).test_request_context():
+            helpers = ColabPlugin().get_helpers()
+            g.userobj = SimpleNamespace(sysadmin=True)
+            assert helpers['colab_non_cs_pending_count']() == 1
+            assert helpers['colab_pending_count']() == 4
+            g.userobj.sysadmin = False
+            assert helpers['colab_non_cs_pending_count']() == 0
+            assert helpers['colab_pending_count']() == 3
+    finally:
+        session.rollback()
+        session.close()
+        engine.dispose()
